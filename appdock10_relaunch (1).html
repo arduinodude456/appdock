@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101512">
+  <meta name="description" content="AppDock 10 erscheint am 30. Dezember 2026. Schneller, flüssiger und anpassbarer – gemacht für Kobo-eReader mit Farbdisplay.">
+  <title>AppDock 10 — Dein eReader. Deine Regeln.</title>
+  <style>
+    :root {
+      --bg: #11100e;
+      --panel: #201d19;
+      --panel-2: #2a251f;
+      --paper: #f4ead8;
+      --muted: #b9ad9b;
+      --ink: #171411;
+      --lime: #ff9b35;
+      --mint: #e8b477;
+      --line: rgba(244,234,216,.16);
+      --radius: 22px;
+      --max: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55; -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(var(--max), calc(100% - 44px)); margin-inline: auto; }
+    .nav {
+      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(18px);
+      background: rgba(16,21,18,.82); border-bottom: 1px solid var(--line);
+    }
+    .nav-inner { height: 72px; display:flex; align-items:center; justify-content:space-between; }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:800; letter-spacing:-.04em; font-size:1.2rem; }
+    .brand-mark {
+      width:32px; height:32px; border-radius:10px; display:grid; place-items:center;
+      color:var(--ink); background:var(--lime); font-size:18px; font-weight:950;
+      box-shadow: 0 0 28px rgba(255,155,53,.2);
+    }
+    .nav-links { display:flex; gap:28px; color:var(--muted); font-size:.9rem; }
+    .nav-links a:hover { color:var(--lime); }
+    .nav-cta, .button {
+      display:inline-flex; align-items:center; justify-content:center; gap:9px;
+      border-radius:999px; padding:12px 19px; font-weight:750; font-size:.92rem;
+      background:var(--lime); color:var(--ink); transition:transform .2s, box-shadow .2s;
+    }
+    .nav-cta.download-link { padding:13px 22px; font-size:.95rem; }
+    .nav-cta:hover, .button:hover { transform:translateY(-2px); box-shadow:0 10px 30px rgba(255,155,53,.18); }
+    .button.download-button { padding:17px 27px; font-size:1.04rem; box-shadow:0 10px 34px rgba(255,155,53,.2); }
+    .button.secondary { background:transparent; color:var(--paper); border:1px solid var(--line); }
+    .hero { padding:88px 0 76px; overflow:hidden; }
+    .hero-grid { display:grid; grid-template-columns:1.02fr .98fr; gap:55px; align-items:center; }
+    .eyebrow {
+      display:inline-flex; align-items:center; gap:9px; color:var(--lime);
+      text-transform:uppercase; letter-spacing:.14em; font-size:.72rem; font-weight:850;
+    }
+    .eyebrow:before { content:""; width:22px; height:1px; background:var(--lime); }
+    h1 { font-size:clamp(3.2rem,7vw,6.6rem); line-height:.94; letter-spacing:-.075em; margin:22px 0 24px; max-width:720px; }
+    h1 span { color:var(--lime); }
+    .hero-copy { color:var(--muted); font-size:1.12rem; max-width:530px; }
+    .hero-actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:30px; }
+    .launch-line { margin-top:28px; color:#d5dfd3; font-size:.9rem; }
+    .launch-line strong { color:var(--lime); }
+    .hero-visual { position:relative; min-height:470px; display:grid; place-items:center; }
+    .glow { position:absolute; width:380px; height:380px; border-radius:50%; background:rgba(255,155,53,.13); filter:blur(70px); }
+    .device {
+      position:relative; width:min(390px,90%); padding:14px; border-radius:30px;
+      background:linear-gradient(145deg,#39443c,#111713 55%,#536052);
+      box-shadow:0 35px 90px rgba(0,0,0,.55), inset 0 1px 1px rgba(255,255,255,.25);
+      transform:rotate(3deg);
+    }
+    .device-screen { border-radius:19px; overflow:hidden; background:#e9ecdf; aspect-ratio:4/5; color:#19231c; }
+    .device-screen img { width:100%; height:100%; object-fit:cover; display:block; }
+    .float-tag {
+      position:absolute; z-index:2; padding:12px 16px; border:1px solid var(--line);
+      border-radius:15px; background:rgba(32,29,25,.94); box-shadow:0 14px 40px rgba(0,0,0,.25);
+      font-size:.84rem; font-weight:750;
+    }
+    .tag-speed { top:15%; left:-2%; color:var(--lime); }
+    .tag-ink { bottom:14%; right:-1%; color:var(--mint); }
+    .stats { border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+    .stats-grid { display:grid; grid-template-columns:repeat(3,1fr); }
+    .stat { padding:25px 20px; border-right:1px solid var(--line); }
+    .stat:last-child { border:0; }
+    .stat b { display:block; color:var(--lime); font-size:1.7rem; letter-spacing:-.05em; }
+    .stat span { color:var(--muted); font-size:.88rem; }
+    section { padding:94px 0; }
+    .section-head { max-width:690px; margin-bottom:38px; }
+    .kicker { color:var(--mint); text-transform:uppercase; letter-spacing:.14em; font-size:.72rem; font-weight:850; }
+    h2 { font-size:clamp(2.2rem,4vw,3.8rem); line-height:1.02; letter-spacing:-.065em; margin:13px 0 15px; }
+    .section-head p { color:var(--muted); font-size:1.03rem; margin:0; }
+    .feature-grid { display:grid; grid-template-columns:repeat(12,1fr); gap:16px; }
+    .feature {
+      background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+      overflow:hidden; min-height:280px; position:relative;
+    }
+    .feature-copy { padding:25px 26px 8px; position:relative; z-index:1; }
+    .feature h3 { font-size:1.35rem; letter-spacing:-.04em; margin:0 0 8px; }
+    .feature p { color:var(--muted); margin:0; max-width:460px; font-size:.94rem; }
+    .feature .visual { padding:22px 25px 0; }
+    .feature .visual img { width:100%; display:block; border-radius:13px 13px 0 0; aspect-ratio:16/8; object-fit:cover; }
+    .feature.large { grid-column:span 7; }
+    .feature.small { grid-column:span 5; }
+    .feature.third { grid-column:span 4; }
+    .feature.dark-accent { background:linear-gradient(145deg,#34271d,#201d19); }
+    .feature .number { color:var(--lime); font-size:.75rem; font-weight:850; letter-spacing:.12em; margin-bottom:13px; }
+    .framework { background:var(--paper); color:var(--ink); }
+    .framework .kicker { color:#a85c1b; }
+    .framework .section-head p { color:#59665b; }
+    .framework-grid { display:grid; grid-template-columns:.9fr 1.1fr; gap:55px; align-items:center; }
+    .framework-art { padding:12px; border-radius:25px; background:#e8d8bf; box-shadow:0 25px 60px rgba(20,35,20,.12); }
+    .framework-art img { width:100%; display:block; border-radius:16px; aspect-ratio:5/4; object-fit:cover; }
+    .check-list { list-style:none; padding:0; margin:26px 0 0; display:grid; gap:13px; }
+    .check-list li { display:flex; gap:12px; align-items:flex-start; color:#55483a; }
+    .check { flex:none; width:22px; height:22px; border-radius:50%; display:grid; place-items:center; background:#f6d2a7; color:#7d3f0e; font-size:.8rem; font-weight:900; }
+    .showcase { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .showcase-card { border:1px solid var(--line); border-radius:var(--radius); background:var(--panel); overflow:hidden; }
+    .showcase-card img { width:100%; display:block; aspect-ratio:16/10; object-fit:cover; }
+    .showcase-card .inside { padding:24px; }
+    .showcase-card h3 { margin:0 0 8px; font-size:1.45rem; letter-spacing:-.04em; }
+    .showcase-card p { color:var(--muted); margin:0; }
+    .compat { padding:0 0 94px; }
+    .compat-box { border:1px solid var(--line); border-radius:28px; padding:38px; display:grid; grid-template-columns:1fr auto; gap:25px; align-items:center; background:linear-gradient(115deg,#30251c,#191613); }
+    .compat-box p { color:var(--muted); max-width:650px; margin:0; }
+    .compat-pill { border:1px solid rgba(255,155,53,.45); color:var(--lime); padding:12px 17px; border-radius:999px; font-size:.85rem; font-weight:800; white-space:nowrap; }
+    .release { text-align:center; padding:86px 0 100px; background:radial-gradient(ellipse at 50% 100%,rgba(255,155,53,.13),transparent 55%); }
+    .release h2 { max-width:760px; margin:15px auto; }
+    .release p { color:var(--muted); max-width:570px; margin:0 auto 27px; }
+    .date-card { display:inline-flex; gap:14px; align-items:center; padding:13px 19px; margin-bottom:28px; border:1px solid var(--line); background:var(--panel); border-radius:16px; }
+    .date-card b { font-size:1.5rem; color:var(--lime); }
+    .date-card span { color:var(--muted); font-size:.85rem; text-align:left; }
+    footer { border-top:1px solid var(--line); padding:25px 0; color:var(--muted); font-size:.84rem; }
+    .footer-inner { display:flex; justify-content:space-between; gap:18px; flex-wrap:wrap; }
+    .footer-inner strong { color:var(--paper); }
+    @media (max-width:800px) {
+      .nav-links { display:none; }
+      .hero { padding-top:58px; }
+      .hero-grid,.framework-grid { grid-template-columns:1fr; gap:35px; }
+      .hero-visual { min-height:390px; }
+      .feature.large,.feature.small,.feature.third { grid-column:span 12; }
+      .feature.third { min-height:245px; }
+      .compat-box { grid-template-columns:1fr; }
+      section { padding:72px 0; }
+    }
+    @media (max-width:540px) {
+      .wrap { width:min(var(--max),calc(100% - 30px)); }
+      .nav-inner { height:64px; }
+      .nav-cta { padding:10px 13px; font-size:.8rem; }
+      h1 { font-size:3.45rem; }
+      .hero-copy { font-size:1rem; }
+      .hero-visual { min-height:340px; }
+      .device { width:290px; }
+      .tag-speed { left:0; top:12%; }
+      .tag-ink { right:0; bottom:10%; }
+      .stats-grid { grid-template-columns:1fr; }
+      .stat { border-right:0; border-bottom:1px solid var(--line); padding:18px 4px; }
+      .stat:last-child { border-bottom:0; }
+      .showcase { grid-template-columns:1fr; }
+      .compat-box { padding:26px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="AppDock Startseite"><span class="brand-mark">A</span> AppDock<span style="color:var(--lime)">10</span></a>
+      <div class="nav-links">
+        <a href="#features">Features</a><a href="#inkui">InkUI</a><a href="#dreader">DReader</a><a href="#games">Game Hub</a>
+      </div>
+      <a class="nav-cta download-link" href="https://github.com/arduinodude456/appdock">Herunterladen <span aria-hidden="true">↗</span></a>
+    </div>
+  </nav>
+
+  <main id="top">
+    <header class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Der nächste große Schritt</div>
+          <h1>Dein eReader.<br><span>Deine Regeln.</span></h1>
+          <p class="hero-copy">AppDock 10 macht aus deinem Kobo-eReader mehr: schneller, flüssiger und persönlicher als je zuvor. Ein komplett neues Erlebnis – entwickelt für Farb-E-Ink.</p>
+          <div class="hero-actions">
+            <a class="button download-button" href="https://github.com/arduinodude456/appdock">Herunterladen <span>↓</span></a>
+            <a class="button secondary" href="#features">Features entdecken</a>
+          </div>
+          <div class="launch-line">Der große Relaunch: <strong>30. Dezember 2026</strong></div>
+        </div>
+        <div class="hero-visual">
+          <div class="glow"></div>
+          <div class="float-tag tag-speed">⚡ Bis zu 2,5× schneller</div>
+          <div class="device">
+            <div class="device-screen">
+              <!-- Screenshot-Platzhalter: später durch deinen echten AppDock-10-Homescreen ersetzen -->
+              <img src="https://placehold.co/760x950/e7eadf/26372b?text=DEIN+APPDOCK+10+SCREENSHOT" alt="Platzhalter für einen AppDock-10-Screenshot">
+            </div>
+          </div>
+          <div class="float-tag tag-ink">✦ Designed für Color E-Ink</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="stats">
+      <div class="wrap stats-grid">
+        <div class="stat"><b>1,8–2,5×</b><span>schneller als zuvor</span></div>
+        <div class="stat"><b>InkUI</b><span>ein neues UI-Framework</span></div>
+        <div class="stat"><b>30.12.</b><span>AppDock 10 Relaunch</span></div>
+      </div>
+    </div>
+
+    <section id="features">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Ein großes Update. Überall.</div>
+          <h2>Mehr Tempo. Mehr Möglichkeiten.</h2>
+          <p>AppDock 10 ist nicht einfach ein kleines Update. Das gesamte Erlebnis wurde weitergedacht – von der Bedienung bis zu deinen Lieblings-Apps.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature large dark-accent">
+            <div class="feature-copy"><div class="number">01 / PERFORMANCE</div><h3>Spürbar schneller</h3><p>Bis zu 2,5× mehr Geschwindigkeit sorgen für ein direkteres, reaktionsfreudigeres AppDock-Erlebnis.</p></div>
+            <div class="visual"><img src="https://placehold.co/1000x500/26392d/d9f4b4?text=PERFORMANCE+SCREENSHOT" alt="Platzhalter für Performance-Screenshot"></div>
+          </article>
+          <article class="feature small">
+            <div class="feature-copy"><div class="number">02 / MOTION</div><h3>Bewegung, die sich richtig anfühlt</h3><p>UI-Animationen bringen mehr Feedback und einen flüssigeren Eindruck in die Oberfläche.</p></div>
+            <div class="visual"><img src="https://placehold.co/800x500/29352e/c4e9d2?text=UI+ANIMATIONS" alt="Platzhalter für UI-Animationen"></div>
+          </article>
+          <article class="feature third">
+            <div class="feature-copy"><div class="number">03 / PERSONAL</div><h3>Dein Look. Deine Wahl.</h3><p>Hintergrund, Homescreen-Typ, Icons und Schriftart – passe AppDock an deinen Stil an.</p></div>
+            <div class="visual"><img src="https://placehold.co/800x500/343d2c/e4f2c8?text=CUSTOMIZATION" alt="Platzhalter für Anpassungsoptionen"></div>
+          </article>
+          <article class="feature third">
+            <div class="feature-copy"><div class="number">04 / APPSTORE</div><h3>Apps mit Feinschliff</h3><p>Viele AppStore-Apps erhalten Updates für bessere UX, klarere Abläufe und ein schöneres Design.</p></div>
+            <div class="visual"><img src="https://placehold.co/800x500/26372f/d2e8dc?text=APPSTORE" alt="Platzhalter für AppStore"></div>
+          </article>
+          <article class="feature third">
+            <div class="feature-copy"><div class="number">05 / FRAMEWORK</div><h3>Hallo, InkUI.</h3><p>Das neue UI-Framework ist die Basis für die nächste Generation von AppDock.</p></div>
+            <div class="visual"><img src="https://placehold.co/800x500/303c32/c7f36b?text=INKUI" alt="Platzhalter für InkUI"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="framework" id="inkui">
+      <div class="wrap framework-grid">
+        <div class="framework-art">
+          <!-- Screenshot-Platzhalter: hier später InkUI in Aktion zeigen -->
+          <img src="https://placehold.co/1000x800/e4eadc/344b37?text=INKUI+INTERFACE" alt="Platzhalter für die InkUI-Oberfläche">
+        </div>
+        <div>
+          <div class="kicker">Das Fundament von AppDock 10</div>
+          <h2>Ein neues Gefühl für E-Ink.</h2>
+          <p>Mit InkUI bekommt AppDock ein eigenes UI-Framework. Es bildet die Grundlage für Animationen, eine konsistente Bedienung und eine Oberfläche, die sich bis ins Detail anpassen lässt.</p>
+          <ul class="check-list">
+            <li><span class="check">✓</span><span>Verschiedene Homescreen-Typen und Hintergründe</span></li>
+            <li><span class="check">✓</span><span>Eigene Icons und Schriftarten</span></li>
+            <li><span class="check">✓</span><span>UI-Animationen und überarbeitete UX</span></li>
+            <li><span class="check">✓</span><span>Für Farb-E-Ink optimiertes Design</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="games">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Play together</div>
+          <h2>Game Hub. Alles im Spiel.</h2>
+          <p>Deine Spiele bekommen einen gemeinsamen Ort. Behalte den Überblick, verfolge Statistiken und entdecke die soziale Seite des Gamings.</p>
+        </div>
+        <div class="showcase">
+          <article class="showcase-card">
+            <img src="https://placehold.co/1000x620/27372f/caf28a?text=GAME+HUB+SCREENSHOT" alt="Platzhalter für den Game Hub">
+            <div class="inside"><h3>Deine Spielezentrale</h3><p>Alle Spiele an einem Ort – mit Statistiken und einem zentralen Überblick.</p></div>
+          </article>
+          <article class="showcase-card">
+            <img src="https://placehold.co/1000x620/263d3b/b7e9d2?text=ONLINE+MULTIPLAYER" alt="Platzhalter für Online-Multiplayer">
+            <div class="inside"><h3>Nicht allein spielen</h3><p>Freunde finden, gemeinsam spielen und Online-Multiplayer erleben.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="dreader">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Read different</div>
+          <h2>Lesen neu gedacht.</h2>
+          <p>DReader bringt eine eigene Leseengine in AppDock. Die Idee: die Möglichkeiten eines leistungsfähigen Readers, kombiniert mit einer schönen und intuitiven Bedienung.</p>
+        </div>
+        <div class="showcase">
+          <article class="showcase-card">
+            <img src="https://placehold.co/1000x620/e8ebdf/334a39?text=DREADER+LIBRARY" alt="Platzhalter für die DReader-Bibliothek">
+            <div class="inside"><h3>Deine Bibliothek im Mittelpunkt</h3><p>Ein aufgeräumtes Leseerlebnis mit einer Oberfläche, die Inhalte in den Vordergrund stellt.</p></div>
+          </article>
+          <article class="showcase-card">
+            <img src="https://placehold.co/1000x620/dfe8dc/34463b?text=DREADER+READING+VIEW" alt="Platzhalter für die DReader-Leseansicht">
+            <div class="inside"><h3>Eine Engine. Fürs Lesen gemacht.</h3><p>Wie KOReader – aber mit eigener Engine, intuitiver UX und dem AppDock-Design.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap compat">
+      <div class="compat-box">
+        <div><div class="kicker">Made for color</div><h2 style="font-size:2rem;margin:10px 0">Gebaut für Kobo Color.</h2><p>AppDock 10 ist speziell auf Kobo-eReader mit Farbdisplay zugeschnitten. Das Design denkt E-Ink nicht als Einschränkung, sondern als eigene Plattform.</p></div>
+        <div class="compat-pill">Kobo Color · E-Ink optimiert</div>
+      </div>
+    </div>
+
+    <section class="release" id="release">
+      <div class="wrap">
+        <div class="eyebrow" style="justify-content:center">Der Countdown läuft</div>
+        <h2>Das nächste Kapitel beginnt am <span style="color:var(--lime)">30. Dezember.</span></h2>
+        <p>AppDock 10. Ein neues Framework. Ein neues Leseerlebnis. Eine neue Art, deinen Kobo zu nutzen.</p>
+        <div class="date-card"><b>30.12.2026</b><span>Mittwoch<br>Großer AppDock-10-Relaunch</span></div><br>
+        <a class="button download-button" href="https://github.com/arduinodude456/appdock">Herunterladen <span>↓</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div><strong>AppDock 10</strong> · Dein eReader. Deine Regeln.</div>
+      <div>Relaunch am 30.12.2026 · Eine neue Generation für Kobo Color.</div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const release = new Date(2026, 11, 30);
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const days = Math.ceil((release - today) / 86400000);
+      let label;
+      if (days > 1) label = `Herunterladen in ${days} Tagen`;
+      else if (days === 1) label = "Herunterladen morgen";
+      else label = "Jetzt herunterladen";
+      document.querySelectorAll(".download-button, .download-link").forEach((el) => {
+        const text = el.querySelector("span");
+        el.firstChild.textContent = label + " ";
+        if (text) text.textContent = el.classList.contains("download-button") ? "↓" : "↗";
+      });
+    })();
+  </script>
+
+</body>
+</html>
